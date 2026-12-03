@@ -2,9 +2,9 @@
 python = "3.15.2"
 uv = "latest"
 # The Rust half under rust/ (compiler, CPython bridge and WASM extension guest).
-rust = { version = "1.100.0", targets = "wasm32-unknown-unknown", components = "rustfmt,clippy" }
+rust = { version = "1.100.1", targets = "wasm32-unknown-unknown", components = "rustfmt,clippy" }
 # Validates the release WASM guest before bundling.
-wasm-tools = "1.263.0"
+wasm-tools = "1.264.0"
 
 [env]
 VIRTUAL_ENV = "{{config_root}}/.venv"
