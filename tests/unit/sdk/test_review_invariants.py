@@ -180,3 +180,13 @@ class TestPowerStaysReal:
         assert math.isnan(basics.power(math.nan, 1.0))
         assert basics.power(math.nan, 0.0) == 1.0
         assert math.isnan(basics.power(1.0, math.inf))
+
+    def test_large_integer_overflow_follows_javascript(self) -> None:
+        huge = 10**400
+        assert basics.power(huge, -1) == 0.0
+        assert basics.power(2, -huge) == 0.0
+        assert basics.power(-2, -huge) == 0.0
+        assert basics.power(huge, 0.0) == 1.0
+        assert math.isnan(basics.power(huge, math.nan))
+        assert basics.power(-huge, 3.0) == -math.inf
+        assert basics.power(huge, 0.5) == math.inf

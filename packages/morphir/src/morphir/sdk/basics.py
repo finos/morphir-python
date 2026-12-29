@@ -157,6 +157,13 @@ def _float_power(base: float, exponent: float) -> float:
         return -math.inf if negative else math.inf
 
 
+def _to_float(value: int | float) -> float:
+    try:
+        return float(value)
+    except OverflowError:
+        return -math.inf if value < 0 else math.inf
+
+
 def power[N: (int, float)](base: N, exponent: N) -> N:
     """Raise a number to a power (Elm `^`).
 
@@ -178,12 +185,7 @@ def power[N: (int, float)](base: N, exponent: N) -> N:
     ):
         exact: N = base**exponent
         return exact
-    try:
-        real = _float_power(float(base), float(exponent))
-    except OverflowError:
-        # An integer too large for a float.
-        negative = base < 0 and _is_odd_integer(float(exponent))
-        real = -math.inf if negative else math.inf
+    real = _float_power(_to_float(base), _to_float(exponent))
     # The result is a float even when N is int: an integer with a negative
     # exponent has no integer result, in Elm as here.
     result: Any = real
